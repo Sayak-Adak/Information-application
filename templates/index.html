@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Information Collection Form</title>
+  <link rel="stylesheet" href="/static/informations.css">
+</head>
+<body>
+
+<div class="main-container">
+  <div class="form-card">
+    <div class="header">
+      <h1>Information Collection Form</h1>
+      <p>Share your details for better guidance</p>
+    </div>
+
+    <form id="infoForm" action="/submit" method="post">
+
+      <div class="row">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" name="fullName" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" name="email" placeholder="Enter your email" required>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="input-group">
+          <label>Phone</label>
+          <input type="text" name="phone" placeholder="Enter your phone number">
+        </div>
+
+        <div class="input-group">
+          <label>City</label>
+          <input type="text" name="city" placeholder="Enter your city">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="input-group">
+          <label>Domain</label>
+          <input type="text" name="domain" placeholder="Type your domain" required>
+        </div>
+
+        <div class="input-group">
+          <label>Stream</label>
+          <input type="text" name="stream" placeholder="Type your stream">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="input-group">
+          <label>Bachelor Degree</label>
+          <input type="text" name="bachelorDegree" placeholder="Example: BCA, B.Tech">
+        </div>
+
+        <div class="input-group">
+          <label>Master Degree</label>
+          <input type="text" name="masterDegree" placeholder="Example: MCA, M.Tech">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="input-group">
+          <label>Skills</label>
+          <input type="text" name="skills" placeholder="Example: Python, Networking">
+        </div>
+
+        <div class="input-group">
+          <label>Experience</label>
+          <input type="text" name="experience" placeholder="Example: Fresher / 1-2 years">
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="input-group">
+          <label>Current Status</label>
+          <input type="text" name="currentStatus" placeholder="Student / Working">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>What are you interested in?</label>
+        <textarea name="interests" placeholder="Write your interests..."></textarea>
+      </div>
+
+      <div class="input-group">
+        <label>Future Goals</label>
+        <textarea name="futureGoals" placeholder="Write your future goals..."></textarea>
+      </div>
+
+      <button type="submit" class="btn">Submit</button>
+    </form>
+
+    <!-- Thank You Message -->
+    <div id="thankYou" class="thank-you" style="display:none;">
+      🎉 Thank you for sharing your information!
+    </div>
+
+  </div>
+</div>
+
+<!-- JavaScript -->
+<script>
+  const form = document.getElementById('infoForm');
+  const thankYou = document.getElementById('thankYou');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const formData = new FormData(form);
+
+    const response = await fetch('/submit', {
+      method: 'POST',
+      body: formData
+    });
+
+    if (response.ok) {
+      form.style.display = "none";
+      thankYou.style.display = "block";
+    } else {
+      alert("Error saving data!");
+    }
+  });
+</script>
+
+</body>
+</html>
+
